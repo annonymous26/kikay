@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Little Something For You</title>
+    <!-- Google Fonts for Elegant Script and Clean Subtitles -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Base Styling & Smooth Scrolling */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #a35c5c; /* Muted rose/red background seen in Screenshot (240).jpg */
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+       /* Teddy Bear Background - Cover View */
+        .background-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url("kikay.jpg");
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: cover; /* Forces the image to fill the background */
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* Container & Section Layouts */
+        .container {
+            position: relative;
+            z-index: 2;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        /* Typography */
+        h1 {
+            font-family: 'Alex Brush', cursive;
+            font-size: 4.5rem;
+            font-weight: 400;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+        .subtitle {
+            font-size: 1rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 300;
+            margin-bottom: 60px;
+            opacity: 0.9;
+        }
+
+        /* Interactive Grid Layout */
+        .grid-container {
+            display: flex;
+            justify-content: center;
+            gap: 60px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+        .grid-item {
+            text-decoration: none;
+            color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transition: transform 0.3s ease;
+            cursor: pointer;
+            width: 180px;
+        }
+        
+        /* Image Sizing and Setup */
+        .grid-img {
+            width: 100px;
+            height: 100px;
+            object-fit: contain;
+            margin-bottom: 15px;
+            filter: drop-shadow(0px 10px 10px rgba(0,0,0,0.15));
+        }
+
+        /* --- THE MOVING ANIMATIONS --- */
+        
+        /* 1. Flowers: Gentle Swaying/Rocking Animation */
+        .sway-animation {
+            animation: swayEffect 3s ease-in-out infinite alternate;
+        }
+        @keyframes swayEffect {
+            0% { transform: rotate(-5deg); }
+            100% { transform: rotate(5deg); }
+        }
+
+        /* 2. Love Letter: Floating Up and Down Animation */
+        .float-animation {
+            animation: floatEffect 2.5s ease-in-out infinite alternate;
+        }
+        @keyframes floatEffect {
+            0% { transform: translateY(0px); }
+            100% { transform: translateY(-12px); }
+        }
+
+        /* 3. Teddy Bear: Playful Wiggle/Tilt Animation */
+        .wiggle-animation {
+            animation: wiggleEffect 2s ease-in-out infinite alternate;
+        }
+        @keyframes wiggleEffect {
+            0% { transform: scale(1) rotate(-3deg); }
+            100% { transform: scale(1.05) rotate(3deg); }
+        }
+
+        /* Hover states combine with animations smoothly */
+        .grid-item:hover {
+            transform: scale(1.1);
+        }
+        .grid-item p {
+            font-size: 0.95rem;
+            font-weight: 400;
+            letter-spacing: 1px;
+            margin-top: 5px;
+        }
+
+        /* Reveal Section Styling */
+        .reveal-section {
+            background-color: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(8px);
+            border-radius: 20px;
+            margin: 40px auto;
+            max-width: 800px;
+            padding: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+        }
+        .reveal-section h2 {
+            font-family: 'Alex Brush', cursive;
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+        }
+        .letter-content {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            white-space: pre-line;
+            text-align: left;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .back-btn {
+            margin-top: 30px;
+            display: inline-block;
+            padding: 10px 20px;
+            background: #ffffff;
+            color: #a35c5c;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: background 0.2s;
+        }
+        .back-btn:hover {
+            background: #f0f0f0;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            h1 { font-size: 3.2rem; }
+            .grid-container { gap: 30px; }
+            .grid-item { width: 140px; }
+            .grid-img { width: 80px; height: 80px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Repeating Teddy Bear Wallpaper Layer -->
+    <div class="background-overlay"></div>
+
+    <div class="container">
+        
+        <!-- MAIN LANDING PAGE SECTION -->
+        <section id="main">
+            <h1>A little something for you</h1>
+            <p class="subtitle">KIKAYYY</p>
+            
+            <div class="grid-container">
+                <!-- Button 1: Flowers (Sways) -->
+                <a href="#flowers" class="grid-item">
+                    <img src="https://fonts.gstatic.com/s/e/notoemoji/latest/1f490/512.gif" alt="Flowers" class="grid-img sway-animation">
+                    <p>Flowers for you</p>
+                </a>
+
+                <!-- Button 2: Love Letter (Floats) -->
+                <a href="#letter" class="grid-item">
+                    <img src="https://fonts.gstatic.com/s/e/notoemoji/latest/1f48c/512.gif" alt="Love Letter" class="grid-img float-animation">
+                    <p>My love letter</p>
+                </a>
+
+                <!-- Button 3: A Song (Wiggles - Replace link with your Spotify URL) -->
+                <a href="https://open.spotify.com/track/0W8O4eQ5HJkIzKn86igTQo" target="_blank" class="grid-item">
+                    <img src="cute-bears-love.gif" alt="Teddy Bear" class="grid-img wiggle-animation">
+                    <p>A song for you</p>
+                </a>
+            </div>
+        </section>
+
+        <!-- FLOWER SURPRISE SECTION -->
+        <section id="flowers">
+            <div class="reveal-section">
+                <h2>Flowers for you</h2>
+                <div style="margin: 20px 0;">
+                    <img src="https://fonts.gstatic.com/s/e/notoemoji/latest/1f33f/512.gif" width="70">
+                    <img src="https://fonts.gstatic.com/s/e/notoemoji/latest/1f339/512.gif" width="70">
+                    <img src="https://fonts.gstatic.com/s/e/notoemoji/latest/1f33b/512.gif" width="70">
+                </div>
+                <p style="margin-bottom: 20px; font-size: 1.1rem;">Because physical flowers wither, but these digital ones will stay bloomed for you forever.</p>
+                <a href="#main" class="back-btn">Go Back</a>
+            </div>
+        </section>
+
+        <!-- LOVE LETTER SURPRISE SECTION -->
+        <section id="letter">
+            <div class="reveal-section">
+                <h2>My love letter</h2>
+                <p class="letter-content">
+
+                   I just want you to know, Kikay, na I'm so happy na nakilala kita. I hope you feel the same way too. Thank you sa time na binibigay mo, lalo na kapag magkasama tayo—malaking bagay talaga 'yun sa akin.
+                  
+                   At kapag yakap kita, gumagaan lahat. Pa-hug nga ulit ako nang matagal, hahaha! If you have any problems, I'm always here for you. I hope this little digital space brings a smile to your face today.
+
+                
+                </p>
+                <a href="#main" class="back-btn">Go Back</a>
+            </div>
+        </section>
+
+    </div>
+
+</body>
+</html>
